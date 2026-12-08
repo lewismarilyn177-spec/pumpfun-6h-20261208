@@ -150,7 +150,7 @@ class Strategy:
             if len(rows) > 500:
                 del rows[0:200]
             curve = curves.get(mint)
-            if curve is not None and curve.vt > 0 and curve.vq > 0:
+            if curve is not None and curve.virtual_token_reserves > 0 and curve.virtual_quote_reserves > 0:
                 hist = self.price_hist.get(mint)
                 if hist is None:
                     hist = self.price_hist[mint] = []
