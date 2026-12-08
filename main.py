@@ -71,9 +71,9 @@ class Strategy:
 
     @staticmethod
     def price_of(curve):
-        if curve.vt <= 0 or curve.vq <= 0:
+        if curve.virtual_token_reserves <= 0 or curve.virtual_quote_reserves <= 0:
             return 0
-        return (curve.vq << PRICE_SHIFT) // curve.vt
+        return (curve.virtual_quote_reserves << PRICE_SHIFT) // curve.virtual_token_reserves
 
     def trades_in(self, mint, slot, win):
         rows = self.flow.get(mint)
@@ -166,7 +166,7 @@ class Strategy:
                 continue
             if curve.complete:
                 continue  # the harness closes completed curves itself
-            if curve.vt <= 0 or curve.vq <= 0:
+            if curve.virtual_token_reserves <= 0 or curve.virtual_quote_reserves <= 0:
                 continue
             pr = self.price_of(curve)
             if pr > pos.peak_pr:
@@ -209,7 +209,7 @@ class Strategy:
             curve = curves.get(mint)
             if curve is None or curve.complete or curve.created_slot is None:
                 continue
-            rq_now = curve.rq
+            rq_now = curve.real_quote_reserves
             prev_rq = self.prev_rq.get(mint)
             self.prev_rq[mint] = rq_now
             if prev_rq is None or not (prev_rq < MIGRATE_THRESHOLD <= rq_now):
